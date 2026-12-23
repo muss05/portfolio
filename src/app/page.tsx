@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { Nav } from "@/components/Nav";
-import { awards, certifications, education, experience, interests, intro, projects, site, skills, type Project } from "@/data/portfolio";
+import { awards, certifications, education, experience, interests, intro, journey, projects, site, skills, type Project } from "@/data/portfolio";
 
 const external = { target: "_blank", rel: "noopener noreferrer" };
 const container = "mx-auto max-w-6xl px-5 sm:px-8";
@@ -146,12 +146,24 @@ export default function Home() {
       </header>
 
       <main id="main" tabIndex={-1} className={`${container} py-5 outline-none sm:py-8`}>
+        <Section id="journey" title="From web to AI" wide>
+          <ol className="journey">
+            {journey.map(({ when, title, text }) => (
+              <li key={title}>
+                <p className="font-mono text-[0.85rem] text-muted">{when}</p>
+                <h3 className="mt-1 text-lg font-semibold">{title}</h3>
+                <p className="mt-1">{text}</p>
+              </li>
+            ))}
+          </ol>
+        </Section>
+
         <Section id="interests" title="AI interests">
-          <dl className="grid gap-5 sm:grid-cols-3 sm:gap-8">
+          <dl className="space-y-3">
             {interests.map(({ title, text }) => (
-              <div key={title}>
-                <dt className="border-t-2 border-orange pt-2 font-semibold">{title}</dt>
-                <dd className="mt-1 text-muted">{text}</dd>
+              <div key={title} className="sm:grid sm:grid-cols-[10rem_1fr] sm:gap-4">
+                <dt className="font-semibold">{title}</dt>
+                <dd>{text}</dd>
               </div>
             ))}
           </dl>

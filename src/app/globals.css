@@ -136,6 +136,44 @@ body {
     color: #ffa23e;
   }
 
+  /* Timeline: a vertical line on phones, a horizontal one on wide screens. */
+  .journey {
+    display: grid;
+  }
+  .journey li {
+    position: relative;
+    padding: 0 0 1.75rem 1.75rem;
+    border-left: 2px solid var(--orange);
+  }
+  .journey li:last-child {
+    padding-bottom: 0;
+  }
+  .journey li::before {
+    content: "";
+    position: absolute;
+    top: 0.3rem;
+    left: -0.5rem;
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 50%;
+    background: var(--orange);
+  }
+  @media (min-width: 64rem) {
+    .journey {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .journey li,
+    .journey li:last-child {
+      padding: 1.5rem 1.75rem 0 0;
+      border-left: 0;
+      border-top: 2px solid var(--orange);
+    }
+    .journey li::before {
+      top: -0.5rem;
+      left: 0;
+    }
+  }
+
   .chip {
     padding: 0.1rem 0.5rem;
     border: 1px solid var(--line);

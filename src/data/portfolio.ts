@@ -29,12 +29,35 @@ export const nav = [
 ];
 
 export const intro =
-  "I have been building online stores with React, Next.js and TypeScript since 2024. My focus now is AI. I build tools with LLMs, and I care about how they feel to the people using them.";
+  "I'm a web developer at Amla Commerce, with 2+ years of building enterprise online stores in React, Next.js and TypeScript. I'm now moving into AI, building LLM tools and document search, and learning machine learning.";
+
+export const journey = [
+  {
+    when: "Jul 2024",
+    title: "Web development",
+    text: "Joined the Znode team at Amla Commerce to work on catalog, cart, checkout and account pages.",
+  },
+  {
+    when: "At work",
+    title: "Using AI every day",
+    text: "AI coding agents are part of my daily coding and debugging. I also built a Claude Code plugin for my team.",
+  },
+  {
+    when: "On my own",
+    title: "Building with LLMs",
+    text: "Built WorkPilot with the OpenAI and Claude APIs, then a RAG app that runs on a local model.",
+  },
+  {
+    when: "Now",
+    title: "Going deeper",
+    text: "Learning machine learning fundamentals with Python, NumPy and Pandas.",
+  },
+];
 
 export const interests = [
-  { title: "Work assistants", text: "Tools that prepare the work, then leave the decision to a person." },
-  { title: "Document search", text: "Answers from a company's own files that anyone can trace and check." },
-  { title: "AI in web products", text: "LLM features in real interfaces that stay fast, safe and accessible." },
+  { title: "AI agents", text: "Agents that use tools and draft the work, then wait for a person to approve it." },
+  { title: "RAG", text: "Answers that come from real documents and show their source." },
+  { title: "AI interfaces", text: "LLM features that are fast, accessible and secure, where my web experience helps most." },
 ];
 
 export const experience = {
