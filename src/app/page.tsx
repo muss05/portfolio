@@ -1,9 +1,10 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { about, awards, certifications, education, experience, intro, nav, projects, site, skills, type Project } from "@/data/portfolio";
+import { Nav } from "@/components/Nav";
+import { awards, certifications, education, experience, intro, projects, site, skills, type Project } from "@/data/portfolio";
 
 const external = { target: "_blank", rel: "noopener noreferrer" };
-const container = "mx-auto max-w-5xl px-5 sm:px-8";
+const container = "mx-auto max-w-6xl px-5 sm:px-8";
 
 function Section({ id, title, wide, children }: { id: string; title: string; wide?: boolean; children: ReactNode }) {
   return (
@@ -22,9 +23,21 @@ function Section({ id, title, wide, children }: { id: string; title: string; wid
 
 function Points({ items }: { items: string[] }) {
   return (
-    <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-gold">
+    <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-orange">
       {items.map((item) => (
         <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
+}
+
+function Tech({ items }: { items: string }) {
+  return (
+    <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
+      {items.split(", ").map((item) => (
+        <li key={item} className="chip">
+          {item}
+        </li>
       ))}
     </ul>
   );
@@ -34,21 +47,27 @@ function ProjectCard({ project }: { project: Project }) {
   return (
     <li className="card flex flex-col overflow-hidden">
       {project.image && (
-        <Image
+        <div className="browser">
+          <div className="browser-bar" aria-hidden="true">
+            <i /> <i /> <i />
+            <span>{project.live?.replace("https://", "").replace(/\/$/, "")}</span>
+          </div>
+          <Image
           src={project.image.src}
           alt={project.image.alt}
           width={960}
           height={600}
           sizes="(min-width: 768px) 470px, 100vw"
-          className="aspect-[16/9] w-full border-b border-line object-cover object-top"
-        />
+          className="aspect-[16/9] w-full object-cover object-top"
+          />
+        </div>
       )}
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <h3 className="text-xl font-semibold">{project.title}</h3>
         {project.note && <p className="text-[0.95rem] text-muted">{project.note}</p>}
         <p className="mt-1.5">{project.text}</p>
         <Points items={project.points} />
-        <p className="mt-4 text-[0.95rem] text-muted">{project.tech}</p>
+        <Tech items={project.tech} />
         {(project.live || project.code) && (
           <p className="mt-auto flex gap-6 pt-4">
             {project.live && (
@@ -75,33 +94,19 @@ export default function Home() {
         Skip to content
       </a>
 
-      <header id="top" className="hero">
-        <div className={`${container} flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-5`}>
-          <a href="#top" className="py-2 font-semibold text-white">
-            {site.name}
-          </a>
-          <nav aria-label="Main">
-            <ul className="flex flex-wrap gap-x-4 text-[0.95rem] sm:gap-x-6">
-              {nav.map((item) => (
-                <li key={item.href}>
-                  <a href={item.href} className="inline-block py-2 text-hero-muted hover:text-white">
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
+      <Nav />
 
-        <div
-          className={`${container} flex flex-col-reverse gap-8 pt-8 pb-14 sm:flex-row sm:items-center sm:justify-between sm:gap-12 sm:pt-12 sm:pb-20`}
-        >
+      <header id="top" className="hero">
+        <div className={`${container} flex flex-col gap-10 pt-10 pb-16 md:flex-row md:items-center md:justify-between sm:pt-14 sm:pb-24`}>
           <div className="max-w-xl">
-            <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">{site.name}</h1>
-            <p className="mt-2 text-xl text-hero-gold">
+            <h1 className="text-5xl font-bold tracking-tight text-white sm:text-6xl">{site.name}</h1>
+            <svg viewBox="0 0 160 16" className="curve mt-3 w-40 text-hero-orange" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" aria-hidden="true">
+              <path d="M3 3Q80 23 157 3" pathLength={1} />
+            </svg>
+            <p className="mt-5 text-xl font-semibold text-hero-orange sm:text-2xl">
               {site.role}, {site.location}
             </p>
-            <p className="mt-5 text-lg text-hero-text">{intro}</p>
+            <p className="mt-3 text-lg text-pretty text-hero-text">{intro}</p>
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
               <a href={site.resume} {...external} className="button">
                 View resume
@@ -117,24 +122,16 @@ export default function Home() {
           <Image
             src={site.photo}
             alt="Muskan Gupta"
-            width={240}
-            height={240}
+            width={320}
+            height={368}
             quality={90}
             priority
-            className="photo size-32 shrink-0 object-cover sm:size-60"
+            className="photo h-64 w-56 shrink-0 object-cover sm:h-92 sm:w-80"
           />
         </div>
       </header>
 
       <main id="main" tabIndex={-1} className={`${container} py-5 outline-none sm:py-8`}>
-        <Section id="about" title="About">
-          <div className="space-y-4">
-            {about.map((text) => (
-              <p key={text}>{text}</p>
-            ))}
-          </div>
-        </Section>
-
         <Section id="experience" title="Experience">
           <div className="card p-5 sm:p-7">
             <div className="flex flex-wrap items-baseline justify-between gap-x-6">
@@ -142,8 +139,15 @@ export default function Home() {
               <p className="text-[0.95rem] text-muted">{experience.period}</p>
             </div>
             <p className="text-muted">{experience.company}</p>
+            <dl className="mt-5 grid gap-4 border-y border-line py-5 sm:grid-cols-3">
+              {experience.results.map(({ value, label }) => (
+                <div key={label} className="flex flex-col-reverse justify-end">
+                  <dt className="text-[0.95rem] text-muted">{label}</dt>
+                  <dd className="font-mono text-3xl font-semibold text-accent">{value}</dd>
+                </div>
+              ))}
+            </dl>
             <Points items={experience.points} />
-            <p className="mt-4 text-[0.95rem] text-muted">{experience.tech}</p>
           </div>
         </Section>
 
@@ -206,13 +210,13 @@ export default function Home() {
             <a href={`mailto:${site.email}`} className="hero-link break-words">
               {site.email}
             </a>
-            . You can also message me on{" "}
-            <a href={site.linkedin} {...external} className="hero-link">
-              LinkedIn
-            </a>
             .
           </p>
-          <p className="mt-8 text-[0.95rem] text-hero-muted">© {new Date().getFullYear()} {site.name}</p>
+          <p className="mt-8 text-[0.95rem] text-hero-muted">© {new Date().getFullYear()} {site.name}. Built with Next.js, TypeScript and Tailwind CSS.{" "}
+            <a href={site.source} {...external} className="hero-link">
+              View the code
+            </a>
+          </p>
         </div>
       </footer>
     </>

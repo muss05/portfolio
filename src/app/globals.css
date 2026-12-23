@@ -1,29 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #edf1f7;
-  --card: #ffffff;
-  --fg: #1b2130;
-  --muted: #525b6d;
-  --line: #d5dce8;
-  --accent: #1f3d7a;
-  --gold: #a86f10;
-  --hero: #142a56;
+  color-scheme: light dark;
+  --bg: light-dark(#e9eef6, #111827);
+  --card: light-dark(#ffffff, #1a2436);
+  --fg: light-dark(#1b2130, #e4e8f0);
+  --muted: light-dark(#525b6d, #a6b0c2);
+  --line: light-dark(#d5dce8, #2d3a52);
+  --accent: light-dark(#1f3d7a, #a9c1f2);
+  --orange: light-dark(#b4530a, #ffa23e);
+  --hero: light-dark(#142a56, #0b1730);
+}
+:root[data-theme="light"] {
   color-scheme: light;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111827;
-    --card: #1a2436;
-    --fg: #e4e8f0;
-    --muted: #a6b0c2;
-    --line: #2d3a52;
-    --accent: #a9c1f2;
-    --gold: #e3b35c;
-    --hero: #0b1730;
-    color-scheme: dark;
-  }
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -32,15 +24,17 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
-  --color-gold: var(--gold);
+  --color-orange: var(--orange);
+  --color-hero: var(--hero);
   --color-hero-text: #dbe4f5;
   --color-hero-muted: #b3c2df;
-  --color-hero-gold: #f0c26b;
+  --color-hero-orange: #ffa23e;
   --font-sans: var(--font-source), "Segoe UI", system-ui, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, Consolas, monospace;
 }
 
 html {
-  scroll-padding-top: 1rem;
+  scroll-padding-top: 4rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -73,36 +67,30 @@ body {
     text-decoration-thickness: 2px;
   }
 
-  /* Navy band with thin diagonal lines, used for the top of the page and the footer. */
+  /* Navy band used for the top of the page and the footer. */
   .hero {
     background-color: var(--hero);
-    background-image: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 22px);
   }
   .hero :focus-visible {
-    outline-color: #f0c26b;
+    outline-color: #ffa23e;
   }
 
   .hero-link {
     color: #ffffff;
     text-decoration: underline;
-    text-decoration-color: #f0c26b;
+    text-decoration-color: #ffa23e;
     text-decoration-thickness: 2px;
     text-underline-offset: 5px;
   }
   .hero-link:hover {
-    color: #f0c26b;
-  }
-
-  .photo {
-    border-radius: 6px;
-    box-shadow: 10px 10px 0 #f0c26b;
+    color: #ffa23e;
   }
 
   .button {
     display: inline-block;
     padding: 0.6rem 1.25rem;
     border-radius: 4px;
-    background: #f0c26b;
+    background: #ffa23e;
     color: #142a56;
     font-weight: 600;
     transition: background-color 150ms;
@@ -122,12 +110,87 @@ body {
     box-shadow: 0 6px 20px rgb(20 42 86 / 0.12);
   }
 
+  .nav-link {
+    display: inline-block;
+    padding: 0.5rem 0;
+    color: #b3c2df;
+    border-bottom: 2px solid transparent;
+  }
+  .nav-link:hover,
+  .nav-link[aria-current] {
+    color: #ffffff;
+  }
+  .nav-link[aria-current] {
+    border-color: #ffa23e;
+  }
+
+  .theme-button {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    color: #dbe4f5;
+    cursor: pointer;
+  }
+  .theme-button:hover {
+    color: #ffa23e;
+  }
+
+  .chip {
+    padding: 0.1rem 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+
+  .browser {
+    border-bottom: 1px solid var(--line);
+  }
+  .browser-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.5rem 0.85rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .browser-bar i {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--line);
+  }
+  .browser-bar span {
+    margin-left: 0.6rem;
+  }
+
+  /* The rounded bottom and its shadow repeat the curve under the name. */
+  .photo {
+    border-radius: 0.75rem 0.75rem 10rem 10rem;
+    box-shadow: 0 12px 0 #ffa23e;
+  }
+
+  .curve path {
+    stroke-dasharray: 1 2;
+    animation: draw 900ms 200ms ease-out both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .curve path {
+      animation: none;
+    }
+  }
+
   .skip-link {
     position: absolute;
     left: -9999px;
   }
   .skip-link:focus {
-    z-index: 1;
+    z-index: 20;
     left: 1rem;
     top: 1rem;
     padding: 0.5rem 1rem;
@@ -140,5 +203,11 @@ body {
   header nav,
   .skip-link {
     display: none;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
   }
 }

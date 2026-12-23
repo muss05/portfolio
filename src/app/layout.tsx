@@ -1,9 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Source_Sans_3 } from "next/font/google";
+import { Source_Code_Pro, Source_Sans_3 } from "next/font/google";
 import { site } from "@/data/portfolio";
 import "./globals.css";
 
 const source = Source_Sans_3({ variable: "--font-source", subsets: ["latin"], display: "swap" });
+const code = Source_Code_Pro({ variable: "--font-code", subsets: ["latin"], display: "swap" });
+
+// Applies a saved theme before first paint, so the page does not flash.
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -35,8 +39,9 @@ const person = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={source.variable}>
+    <html lang="en" className={`${source.variable} ${code.variable}`} suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }}

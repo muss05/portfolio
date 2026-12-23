@@ -16,12 +16,12 @@ export const site = {
   email: "muskang5677@gmail.com",
   resume: "/resume/Muskan_Gupta_Resume.pdf",
   github: "https://github.com/muss05",
+  source: "https://github.com/muss05/portfolio",
   linkedin: "https://linkedin.com/in/muskan-gupta-002ab5247/",
   photo: "/profile/muskan-gupta.webp",
 };
 
 export const nav = [
-  { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
@@ -29,27 +29,24 @@ export const nav = [
 ];
 
 export const intro =
-  "I build online stores with React, Next.js and TypeScript at Amla Commerce, the company behind the Znode e-commerce platform. I also build tools with LLMs, including a Claude Code plugin my team uses.";
-
-export const about = [
-  "I started on the frontend because I like work people can see and use. At Amla Commerce I work on the catalog, cart, checkout and account pages that shoppers use every day, so speed, accessibility and security matter more than looks alone.",
-  "Using AI tools at work made me curious about how they are built. I began with a small plugin for my own team, then moved on to projects with OpenAI, Claude and document search. I like tools that prepare the work and leave the final decision to a person.",
-];
+  "I build online stores with React, Next.js and TypeScript. I chose frontend because I like work people can see and use, and I now build tools with LLMs too.";
 
 export const experience = {
   role: "Associate Web Developer",
   company: "Amla Commerce (Znode)",
   period: "Jul 2024 – Present",
+  results: [
+    { value: "30+", label: "reusable components, cutting effort by about 20%" },
+    { value: "100+", label: "admin pages fixed for XSS" },
+    { value: "150+", label: "store pages brought in line with WCAG 2.1" },
+  ],
   points: [
     "Build storefront, admin and Page Builder features in React, Next.js and TypeScript for enterprise stores.",
-    "Designed 30+ reusable UI components, which cut development effort by about 20%.",
-    "Fixed XSS vulnerabilities across 100+ admin pages and brought 150+ store pages in line with WCAG 2.1.",
     "Built Magician Hub, a Claude Code plugin and dashboard the engineering team uses for pull request checks, build alerts, release notes and time logging.",
     "Built drag-and-drop Page Builder components so merchants can edit pages without code.",
     "Connected REST APIs for login, catalog, cart, checkout, account and orders, and set up GA4 sales tracking.",
     "Improved Core Web Vitals with lazy loading, code splitting and image optimisation.",
   ],
-  tech: "React, Next.js, TypeScript, REST APIs, GA4, DOMPurify, Jira",
 };
 
 export interface Project {
