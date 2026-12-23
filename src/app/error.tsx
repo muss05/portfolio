@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { buttonClasses } from "@/components/ui/Button";
 
 export default function Error({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
@@ -9,11 +8,10 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
   }, [error]);
 
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center px-4 text-center">
-      <p className="font-mono text-sm text-gradient">Something went wrong</p>
-      <h1 className="mt-3 font-display text-3xl font-semibold sm:text-4xl">This page hit an unexpected error</h1>
-      <p className="mt-3 max-w-md text-muted">Please try again. If it keeps happening, reload the page.</p>
-      <button type="button" onClick={reset} className={buttonClasses("primary", "mt-8")}>
+    <main className="mx-auto max-w-4xl px-5 py-24 sm:px-8">
+      <h1 className="text-3xl font-bold">Something went wrong</h1>
+      <p className="mt-3 text-muted">Please try again.</p>
+      <button type="button" onClick={reset} className="button mt-6 cursor-pointer">
         Try again
       </button>
     </main>
