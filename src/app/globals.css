@@ -165,24 +165,32 @@ body {
     border-radius: 50%;
     background: var(--line);
   }
+  .terminal {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.9rem;
+    min-height: 13rem;
+    padding: 1.25rem;
+    background: #0b1730;
+    color: #dbe4f5;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 48rem) {
+    .terminal {
+      aspect-ratio: 16 / 9;
+      min-height: 0;
+    }
+  }
   .browser-bar span {
     margin-left: 0.6rem;
   }
 
-  /* The rounded bottom and its shadow repeat the curve under the name. */
   .photo {
     border-radius: 0.75rem 0.75rem 10rem 10rem;
     box-shadow: 0 12px 0 #ffa23e;
-  }
-
-  .curve path {
-    stroke-dasharray: 1 2;
-    animation: draw 900ms 200ms ease-out both;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .curve path {
-      animation: none;
-    }
   }
 
   .skip-link {
@@ -203,11 +211,5 @@ body {
   header nav,
   .skip-link {
     display: none;
-  }
-}
-
-@keyframes draw {
-  from {
-    stroke-dashoffset: 1;
   }
 }

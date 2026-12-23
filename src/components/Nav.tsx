@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { nav, site } from "@/data/portfolio";
 
 function toggleTheme() {
@@ -18,7 +18,6 @@ function toggleTheme() {
 
 export function Nav() {
   const [active, setActive] = useState("");
-  const progress = useRef<SVGPathElement>(null);
 
   useEffect(() => {
     const sections = document.querySelectorAll<HTMLElement>("header[id], section[id], footer[id]");
@@ -30,10 +29,6 @@ export function Nav() {
       const passed = [...sections].filter((el) => el.getBoundingClientRect().top <= window.innerHeight / 3);
       const current = atEnd ? sections[sections.length - 1] : passed[passed.length - 1];
       setActive(current ? `#${current.id}` : "");
-
-      // The curve in the logo fills in as the page is read.
-      const distance = document.documentElement.scrollHeight - window.innerHeight;
-      if (progress.current) progress.current.style.strokeDashoffset = String(1 - Math.min(1, window.scrollY / Math.max(1, distance)));
     }
 
     update();
@@ -48,11 +43,8 @@ export function Nav() {
   return (
     <div className="sticky top-0 z-10 border-b border-white/10 bg-hero">
       <div className="mx-auto flex max-w-6xl items-center gap-x-2 px-5 sm:gap-x-5 py-2 sm:px-8">
-        <a href="#top" aria-label={`${site.name}, back to top`} className="mr-auto shrink-0 py-2">
-          <svg viewBox="0 0 40 24" className="w-9 sm:w-11" fill="none" strokeWidth="5" strokeLinecap="round" aria-hidden="true">
-            <path d="M4 6Q20 30 36 6" stroke="#5a6d97" />
-            <path ref={progress} d="M4 6Q20 30 36 6" stroke="#ffa23e" pathLength={1} strokeDasharray="1 2" strokeDashoffset={1} />
-          </svg>
+        <a href="#top" aria-label={`${site.name}, back to top`} className="mr-auto shrink-0 py-1 text-xl font-bold text-white">
+          MG
         </a>
         <nav aria-label="Main" className="min-w-0">
           <ul className="flex gap-x-2.5 text-[0.85rem] sm:gap-x-6 sm:text-[0.95rem]">

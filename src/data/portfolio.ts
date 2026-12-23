@@ -2,10 +2,10 @@
 
 export const site = {
   name: "Muskan Gupta",
-  role: "Web Developer",
-  title: "Muskan Gupta | Web Developer",
+  role: "Web Developer moving into AI",
+  title: "Muskan Gupta | Web Developer moving into AI",
   description:
-    "Web developer at Amla Commerce (Znode) working with React, Next.js and TypeScript, and building tools with LLMs.",
+    "Web developer moving into AI. LLM tools, document search (RAG) and Claude Code plugins, with a background in React, Next.js and TypeScript.",
   // A custom domain wins; otherwise Vercel sets its production domain at build time.
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??
@@ -22,14 +22,20 @@ export const site = {
 };
 
 export const nav = [
-  { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "#experience" },
   { label: "Skills", href: "#skills" },
   { label: "Contact", href: "#contact" },
 ];
 
 export const intro =
-  "I build online stores with React, Next.js and TypeScript. I chose frontend because I like work people can see and use, and I now build tools with LLMs too.";
+  "I have been building online stores with React, Next.js and TypeScript since 2024. My focus now is AI. I build tools with LLMs, and I care about how they feel to the people using them.";
+
+export const interests = [
+  { title: "Work assistants", text: "Tools that prepare the work, then leave the decision to a person." },
+  { title: "Document search", text: "Answers from a company's own files that anyone can trace and check." },
+  { title: "AI in web products", text: "LLM features in real interfaces that stay fast, safe and accessible." },
+];
 
 export const experience = {
   role: "Associate Web Developer",
@@ -41,8 +47,8 @@ export const experience = {
     { value: "150+", label: "store pages brought in line with WCAG 2.1" },
   ],
   points: [
-    "Build storefront, admin and Page Builder features in React, Next.js and TypeScript for enterprise stores.",
     "Built Magician Hub, a Claude Code plugin and dashboard the engineering team uses for pull request checks, build alerts, release notes and time logging.",
+    "Build storefront, admin and Page Builder features in React, Next.js and TypeScript for enterprise stores.",
     "Built drag-and-drop Page Builder components so merchants can edit pages without code.",
     "Connected REST APIs for login, catalog, cart, checkout, account and orders, and set up GA4 sales tracking.",
     "Improved Core Web Vitals with lazy loading, code splitting and image optimisation.",
@@ -55,6 +61,7 @@ export interface Project {
   points: string[];
   tech: string;
   image?: { src: string; alt: string };
+  terminal?: { command: string; answer: string; source: string };
   live?: string;
   code?: string;
   note?: string;
@@ -75,19 +82,6 @@ export const projects: Project[] = [
     code: "https://github.com/muss05/Workpilot",
   },
   {
-    title: "ShopSphere",
-    text: "A full-stack online store, from product search to order history.",
-    points: [
-      "Search with filters, sorting and server-side pagination.",
-      "Login, cart, wishlist, coupons and checkout.",
-      "Admin dashboard for products and orders, on a 12-model database.",
-    ],
-    tech: "Next.js, React, TypeScript, Prisma, Zustand, TanStack Query, Jest",
-    image: { src: "/projects/shopsphere.jpg", alt: "ShopSphere home page" },
-    live: "https://shopsphere-nine-phi.vercel.app/",
-    code: "https://github.com/muss05/shopsphere",
-  },
-  {
     title: "Document Q&A (RAG)",
     text: "Ask questions about your own documents and get answers with the page or section they came from.",
     points: [
@@ -96,6 +90,11 @@ export const projects: Project[] = [
       "Runs fully on a local machine at no cost, with 100+ automated tests.",
     ],
     tech: "TypeScript, Node.js, LanceDB, BM25, Ollama",
+    terminal: {
+      command: 'npm run query -- "How long is the battery warranty on e-bikes?"',
+      answer: "The battery warranty on e-bikes is 2 years or 500 full charge cycles, whichever comes first [2].",
+      source: "[2] warranty.pdf, page 2",
+    },
     code: "https://github.com/muss05/rag-project",
   },
   {
@@ -108,12 +107,24 @@ export const projects: Project[] = [
     tech: "React, Next.js, LLM API",
     note: "Team project, IdeaFest hackathon",
   },
+  {
+    title: "ShopSphere",
+    text: "A full-stack online store, from product search to order history.",
+    points: [
+      "Search with filters, sorting and server-side pagination.",
+      "Login, cart, wishlist, coupons and checkout.",
+      "Admin dashboard for products and orders, on a 12-model database.",
+    ],
+    tech: "Next.js, React, TypeScript, Prisma, Zustand, TanStack Query, Jest",
+    live: "https://shopsphere-nine-phi.vercel.app/",
+    code: "https://github.com/muss05/shopsphere",
+  },
 ];
 
 export const skills = [
+  { group: "AI", items: "OpenAI, Claude and Gemini APIs, prompt engineering, RAG (embeddings, BM25, hybrid search), Claude Code plugins" },
   { group: "Frontend", items: "React, Next.js (App Router), TypeScript, JavaScript (ES6+), Tailwind CSS, Zustand, TanStack Query" },
   { group: "Backend and data", items: "REST APIs, Python, SQL, Prisma, PostgreSQL" },
-  { group: "AI", items: "OpenAI, Claude and Gemini APIs, prompt engineering, RAG (embeddings, BM25, hybrid search), Claude Code plugins" },
   { group: "Quality", items: "WCAG 2.1 and ARIA, Core Web Vitals, Lighthouse, XSS prevention" },
   { group: "Tools", items: "Git, GitHub, Jira, Postman, Vercel, Chrome DevTools, Google Analytics 4, Agile/Scrum" },
 ];

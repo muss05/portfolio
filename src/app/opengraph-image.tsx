@@ -21,11 +21,8 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ fontSize: 88, fontWeight: 700 }}>{site.name}</div>
-        <svg width="330" height="66" viewBox="0 0 120 24" fill="none" stroke="#ffa23e" strokeWidth="6" strokeLinecap="round">
-          <path d="M5 5Q60 33 115 5" />
-        </svg>
         <div style={{ fontSize: 44, marginTop: 12, color: "#ffa23e" }}>{site.role}</div>
-        <div style={{ fontSize: 32, marginTop: 32, color: "#dbe4f5" }}>React, Next.js, TypeScript, LLM tools</div>
+        <div style={{ fontSize: 32, marginTop: 32, color: "#dbe4f5" }}>LLM tools, RAG, React, Next.js, TypeScript</div>
       </div>
     ),
     size,

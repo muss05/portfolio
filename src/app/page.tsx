@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { Nav } from "@/components/Nav";
-import { awards, certifications, education, experience, intro, projects, site, skills, type Project } from "@/data/portfolio";
+import { awards, certifications, education, experience, interests, intro, projects, site, skills, type Project } from "@/data/portfolio";
 
 const external = { target: "_blank", rel: "noopener noreferrer" };
 const container = "mx-auto max-w-6xl px-5 sm:px-8";
@@ -62,6 +62,22 @@ function ProjectCard({ project }: { project: Project }) {
           />
         </div>
       )}
+      {project.terminal && (
+        <div className="browser">
+          <div className="browser-bar" aria-hidden="true">
+            <i /> <i /> <i />
+            <span>Terminal</span>
+          </div>
+          <div className="terminal" role="group" aria-label="Example question and answer">
+            <p>
+              <span aria-hidden="true">$ </span>
+              {project.terminal.command}
+            </p>
+            <p>{project.terminal.answer}</p>
+            <p className="text-hero-orange">{project.terminal.source}</p>
+          </div>
+        </div>
+      )}
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <h3 className="text-xl font-semibold">{project.title}</h3>
         {project.note && <p className="text-[0.95rem] text-muted">{project.note}</p>}
@@ -100,12 +116,10 @@ export default function Home() {
         <div className={`${container} flex flex-col gap-10 pt-10 pb-16 md:flex-row md:items-center md:justify-between sm:pt-14 sm:pb-24`}>
           <div className="max-w-xl">
             <h1 className="text-5xl font-bold tracking-tight text-white sm:text-6xl">{site.name}</h1>
-            <svg viewBox="0 0 160 16" className="curve mt-3 w-40 text-hero-orange" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" aria-hidden="true">
-              <path d="M3 3Q80 23 157 3" pathLength={1} />
-            </svg>
-            <p className="mt-5 text-xl font-semibold text-hero-orange sm:text-2xl">
-              {site.role}, {site.location}
+            <p className="mt-3 text-xl font-semibold text-hero-orange sm:text-2xl">
+              {site.role}
             </p>
+            <p className="text-hero-muted">{site.location}</p>
             <p className="mt-3 text-lg text-pretty text-hero-text">{intro}</p>
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
               <a href={site.resume} {...external} className="button">
@@ -132,6 +146,25 @@ export default function Home() {
       </header>
 
       <main id="main" tabIndex={-1} className={`${container} py-5 outline-none sm:py-8`}>
+        <Section id="interests" title="AI interests">
+          <dl className="grid gap-5 sm:grid-cols-3 sm:gap-8">
+            {interests.map(({ title, text }) => (
+              <div key={title}>
+                <dt className="border-t-2 border-orange pt-2 font-semibold">{title}</dt>
+                <dd className="mt-1 text-muted">{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </Section>
+
+        <Section id="projects" title="Projects" wide>
+          <ul className="grid gap-6 md:grid-cols-2">
+            {projects.map((project) => (
+              <ProjectCard key={project.title} project={project} />
+            ))}
+          </ul>
+        </Section>
+
         <Section id="experience" title="Experience">
           <div className="card p-5 sm:p-7">
             <div className="flex flex-wrap items-baseline justify-between gap-x-6">
@@ -149,14 +182,6 @@ export default function Home() {
             </dl>
             <Points items={experience.points} />
           </div>
-        </Section>
-
-        <Section id="projects" title="Projects" wide>
-          <ul className="grid gap-6 md:grid-cols-2">
-            {projects.map((project) => (
-              <ProjectCard key={project.title} project={project} />
-            ))}
-          </ul>
         </Section>
 
         <Section id="skills" title="Skills">
