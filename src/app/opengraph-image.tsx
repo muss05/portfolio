@@ -16,14 +16,14 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: 96,
-          background: "#ffffff",
-          color: "#1c1f26",
-          borderLeft: "24px solid #1f3d7a",
+          background: "#142a56",
+          color: "#ffffff",
+          borderLeft: "24px solid #f0c26b",
         }}
       >
         <div style={{ fontSize: 88, fontWeight: 700 }}>{site.name}</div>
-        <div style={{ fontSize: 44, marginTop: 12, color: "#1f3d7a" }}>{site.role}</div>
-        <div style={{ fontSize: 32, marginTop: 32, color: "#565c68" }}>React, Next.js, TypeScript, LLM tools</div>
+        <div style={{ fontSize: 44, marginTop: 12, color: "#f0c26b" }}>{site.role}</div>
+        <div style={{ fontSize: 32, marginTop: 32, color: "#dbe4f5" }}>React, Next.js, TypeScript, LLM tools</div>
       </div>
     ),
     size,

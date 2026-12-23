@@ -1,13 +1,18 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { certifications, education, experience, intro, nav, projects, site, skills } from "@/data/portfolio";
+import { about, awards, certifications, education, experience, intro, nav, projects, site, skills, type Project } from "@/data/portfolio";
 
 const external = { target: "_blank", rel: "noopener noreferrer" };
+const container = "mx-auto max-w-5xl px-5 sm:px-8";
 
-function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+function Section({ id, title, wide, children }: { id: string; title: string; wide?: boolean; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="grid gap-5 border-t border-line py-12 md:grid-cols-[9rem_1fr] md:gap-10">
-      <h2 id={`${id}-title`} className="text-lg font-semibold text-accent">
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className={`grid gap-5 py-9 sm:py-11 ${wide ? "" : "md:grid-cols-[10rem_1fr] md:gap-10"}`}
+    >
+      <h2 id={`${id}-title`} className="text-2xl font-bold tracking-tight text-accent">
         {title}
       </h2>
       <div className="min-w-0">{children}</div>
@@ -15,50 +20,96 @@ function Section({ id, title, children }: { id: string; title: string; children:
   );
 }
 
+function Points({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-gold">
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
+}
+
+function ProjectCard({ project }: { project: Project }) {
+  return (
+    <li className="card flex flex-col overflow-hidden">
+      {project.image && (
+        <Image
+          src={project.image.src}
+          alt={project.image.alt}
+          width={960}
+          height={600}
+          sizes="(min-width: 768px) 470px, 100vw"
+          className="aspect-[16/9] w-full border-b border-line object-cover object-top"
+        />
+      )}
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <h3 className="text-xl font-semibold">{project.title}</h3>
+        {project.note && <p className="text-[0.95rem] text-muted">{project.note}</p>}
+        <p className="mt-1.5">{project.text}</p>
+        <Points items={project.points} />
+        <p className="mt-4 text-[0.95rem] text-muted">{project.tech}</p>
+        {(project.live || project.code) && (
+          <p className="mt-auto flex gap-6 pt-4">
+            {project.live && (
+              <a href={project.live} {...external} className="link">
+                Live site<span className="sr-only"> for {project.title}</span>
+              </a>
+            )}
+            {project.code && (
+              <a href={project.code} {...external} className="link">
+                Code<span className="sr-only"> for {project.title}</span>
+              </a>
+            )}
+          </p>
+        )}
+      </div>
+    </li>
+  );
+}
+
 export default function Home() {
   return (
-    <div className="mx-auto max-w-4xl px-5 sm:px-8">
+    <>
       <a href="#main" className="skip-link">
         Skip to content
       </a>
 
-      <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-5">
-        <a href="#main" className="py-2 font-semibold">
-          {site.name}
-        </a>
-        <nav aria-label="Main">
-          <ul className="flex flex-wrap gap-x-5 text-[0.95rem] text-muted sm:gap-x-6">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <a href={item.href} className="inline-block py-2 hover:text-accent">
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </header>
+      <header id="top" className="hero">
+        <div className={`${container} flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-5`}>
+          <a href="#top" className="py-2 font-semibold text-white">
+            {site.name}
+          </a>
+          <nav aria-label="Main">
+            <ul className="flex flex-wrap gap-x-4 text-[0.95rem] sm:gap-x-6">
+              {nav.map((item) => (
+                <li key={item.href}>
+                  <a href={item.href} className="inline-block py-2 text-hero-muted hover:text-white">
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
 
-      <main id="main" tabIndex={-1} className="outline-none">
-        <div className="flex flex-col-reverse gap-7 pt-8 pb-14 sm:flex-row sm:items-start sm:justify-between sm:gap-12 sm:pt-12">
+        <div
+          className={`${container} flex flex-col-reverse gap-8 pt-8 pb-14 sm:flex-row sm:items-center sm:justify-between sm:gap-12 sm:pt-12 sm:pb-20`}
+        >
           <div className="max-w-xl">
-            <h1 className="text-4xl font-bold tracking-tight">{site.name}</h1>
-            <p className="mt-2 text-lg text-muted">
+            <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">{site.name}</h1>
+            <p className="mt-2 text-xl text-hero-gold">
               {site.role}, {site.location}
             </p>
-            {intro.map((text) => (
-              <p key={text} className="mt-4">
-                {text}
-              </p>
-            ))}
+            <p className="mt-5 text-lg text-hero-text">{intro}</p>
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
               <a href={site.resume} {...external} className="button">
                 View resume
               </a>
-              <a href={site.github} {...external} className="link">
+              <a href={site.github} {...external} className="hero-link">
                 GitHub
               </a>
-              <a href={site.linkedin} {...external} className="link">
+              <a href={site.linkedin} {...external} className="hero-link">
                 LinkedIn
               </a>
             </div>
@@ -66,64 +117,40 @@ export default function Home() {
           <Image
             src={site.photo}
             alt="Muskan Gupta"
-            width={176}
-            height={176}
+            width={240}
+            height={240}
             quality={90}
             priority
-            className="size-28 shrink-0 rounded-md object-cover sm:size-44"
+            className="photo size-32 shrink-0 object-cover sm:size-60"
           />
         </div>
+      </header>
 
-        <Section id="experience" title="Experience">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-6">
-            <h3 className="font-semibold">
-              {experience.role}, {experience.company}
-            </h3>
-            <p className="text-[0.95rem] text-muted">{experience.period}</p>
-          </div>
-          <ul className="mt-3 list-disc space-y-2 pl-5 marker:text-muted">
-            {experience.points.map((point) => (
-              <li key={point}>{point}</li>
+      <main id="main" tabIndex={-1} className={`${container} py-5 outline-none sm:py-8`}>
+        <Section id="about" title="About">
+          <div className="space-y-4">
+            {about.map((text) => (
+              <p key={text}>{text}</p>
             ))}
-          </ul>
-          <p className="mt-4 text-muted">{experience.awards}</p>
+          </div>
         </Section>
 
-        <Section id="projects" title="Projects">
-          <ul className="space-y-10">
+        <Section id="experience" title="Experience">
+          <div className="card p-5 sm:p-7">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6">
+              <h3 className="text-xl font-semibold">{experience.role}</h3>
+              <p className="text-[0.95rem] text-muted">{experience.period}</p>
+            </div>
+            <p className="text-muted">{experience.company}</p>
+            <Points items={experience.points} />
+            <p className="mt-4 text-[0.95rem] text-muted">{experience.tech}</p>
+          </div>
+        </Section>
+
+        <Section id="projects" title="Projects" wide>
+          <ul className="grid gap-6 md:grid-cols-2">
             {projects.map((project) => (
-              <li key={project.title} className="flex flex-col gap-4 sm:flex-row-reverse sm:justify-between sm:gap-8">
-                {project.image && (
-                  <Image
-                    src={project.image.src}
-                    alt={project.image.alt}
-                    width={480}
-                    height={300}
-                    sizes="(min-width: 640px) 208px, 100vw"
-                    className="aspect-[16/10] w-full self-start rounded border border-line object-cover object-top sm:w-52 sm:shrink-0"
-                  />
-                )}
-                <div className="min-w-0 flex-1">
-                  <h3 className="font-semibold">{project.title}</h3>
-                  {project.note && <p className="text-[0.95rem] text-muted">{project.note}</p>}
-                  <p className="mt-1">{project.text}</p>
-                  <p className="mt-2 text-[0.95rem] text-muted">{project.tech}</p>
-                  {(project.live || project.code) && (
-                    <p className="mt-2 flex gap-5">
-                      {project.live && (
-                        <a href={project.live} {...external} className="link">
-                          Live site<span className="sr-only"> for {project.title}</span>
-                        </a>
-                      )}
-                      {project.code && (
-                        <a href={project.code} {...external} className="link">
-                          Code<span className="sr-only"> for {project.title}</span>
-                        </a>
-                      )}
-                    </p>
-                  )}
-                </div>
-              </li>
+              <ProjectCard key={project.title} project={project} />
             ))}
           </ul>
         </Section>
@@ -160,22 +187,34 @@ export default function Home() {
           </ul>
         </Section>
 
-        <Section id="contact" title="Contact">
-          <p>
-            Email me at{" "}
-            <a href={`mailto:${site.email}`} className="link break-words">
+        <Section id="awards" title="Awards">
+          <ul className="space-y-1">
+            {awards.map(({ title, detail }) => (
+              <li key={title}>
+                {title}, <span className="text-muted">{detail}</span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      </main>
+
+      <footer id="contact" className="hero">
+        <div className={`${container} py-12`}>
+          <h2 className="text-2xl font-bold tracking-tight text-white">Contact</h2>
+          <p className="mt-3 text-hero-text">
+            The easiest way to reach me is by email, at{" "}
+            <a href={`mailto:${site.email}`} className="hero-link break-words">
               {site.email}
-            </a>{" "}
-            or message me on{" "}
-            <a href={site.linkedin} {...external} className="link">
+            </a>
+            . You can also message me on{" "}
+            <a href={site.linkedin} {...external} className="hero-link">
               LinkedIn
             </a>
             .
           </p>
-        </Section>
-      </main>
-
-      <footer className="border-t border-line py-8 text-[0.95rem] text-muted">© {new Date().getFullYear()} {site.name}</footer>
-    </div>
+          <p className="mt-8 text-[0.95rem] text-hero-muted">© {new Date().getFullYear()} {site.name}</p>
+        </div>
+      </footer>
+    </>
   );
 }
